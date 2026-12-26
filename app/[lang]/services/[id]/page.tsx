@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { content, email, languages, names, whatsapp, type Lang } from "@/lib/content";
 import { divisions, statusNames } from "@/lib/divisions";
 import { details, labels } from "@/lib/details";
+import { extra } from "@/lib/extra";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => divisions.map((d) => ({ id: d.id }));
@@ -46,6 +47,7 @@ export default async function Division({ params }: Props) {
             <li key={item} className="border-t border-navy/20 py-4">{item}</li>
           ))}
         </ul>
+{d.id === "software" && (<div className="mt-8"><h2 className="text-2xl font-semibold">{extra[lang].packages}</h2>{extra[lang].plans.map(([n, x]) => (<p key={n} className="mt-4 rounded border border-navy/20 p-4"><b>{n}</b><br />{x}</p>))}<p className="mt-3">{extra[lang].quote}</p><Link href={`/${lang}/work`} className="text-teal underline">{extra[lang].work}</Link></div>)}
         {d.status === "now" ? (
           <div className="mt-8">
             <p>{content[lang].contact}</p>

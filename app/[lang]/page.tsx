@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { content, email, whatsapp, languages, names, type Lang } from "@/lib/content";
 import { divisions, hero, statusNames, type Status } from "@/lib/divisions";
+import { extra } from "@/lib/extra";
 
 const wrap = "mx-auto max-w-5xl px-5";
 const badge: Record<Status, string> = {
@@ -17,7 +18,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <div className="hero bg-navy text-white">
         <header className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-5`}>
-          <a href="#" dir="ltr" className="text-xl font-semibold tracking-wide">HMOCH GROUP</a>
+          <a href="#" dir="ltr" className="text-xl font-semibold tracking-wide"><img src="/logo.svg" alt="" className="me-2 inline h-8 w-8" />HMOCH GROUP</a>
           <nav className="flex flex-wrap gap-5">
             {Object.entries(t.nav).map(([id, label]) => (
               <a key={id} href={`#${id}`} className="hover:text-signal">{label}</a>
@@ -72,7 +73,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </section>
 
       <footer className={`${wrap} border-t border-navy/20 py-6 text-sm`}>
-        <span dir="ltr">© {new Date().getFullYear()} HMOCH GROUP</span>
+        <span dir="ltr">© {new Date().getFullYear()} HMOCH GROUP</span><Link href={`/${lang}/work`} className="ms-5 underline">{extra[lang].work}</Link><Link href={`/${lang}/privacy`} className="ms-5 underline">{extra[lang].privacy}</Link>
       </footer>
     </>
   );
