@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { content, email, languages, names, type Lang } from "@/lib/content";
+import { content, email, whatsapp, languages, names, type Lang } from "@/lib/content";
 import { divisions, hero, statusNames, type Status } from "@/lib/divisions";
 
 const wrap = "mx-auto max-w-5xl px-5";
@@ -47,7 +47,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         {divisions.map((d) => (
           <article key={d.id} className="grid gap-2 border-t border-navy/20 py-6 md:grid-cols-3">
             <div>
-              <h3 dir="ltr" className="text-lg font-semibold text-teal rtl:text-right">{d.name}</h3>
+              <h3 dir="ltr" className="text-lg font-semibold text-teal rtl:text-right"><Link href={`/${lang}/services/${d.id}`} className="underline">{d.name}</Link></h3>
               <span className={`mt-2 inline-block rounded px-2 py-0.5 text-sm ${badge[d.status]}`}>
                 {statusNames[lang][d.status]}
               </span>
@@ -68,6 +68,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <h2 className="text-2xl font-semibold">{t.nav.contact}</h2>
         <p className="mt-4">{t.contact}</p>
         <a href={`mailto:${email}`} className="mt-4 inline-block break-all text-xl text-teal underline">{email}</a>
+<a href={`https://wa.me/${whatsapp}`} className="mt-4 block w-fit rounded bg-teal px-6 py-3 font-semibold text-white">WhatsApp</a>
       </section>
 
       <footer className={`${wrap} border-t border-navy/20 py-6 text-sm`}>

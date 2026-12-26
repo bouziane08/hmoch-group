@@ -18,7 +18,7 @@ export const content = {
       ["Software", "Web applications and internal tools built to be maintained."],
       ["Artificial intelligence", "Assistants and automation applied to real business tasks."],
     ],
-    rd: "We experiment with new approaches in security and AI before offering them to clients.",
+    rd: "We experiment with new approaches in security and AI before offering them as services.",
     contact: "Tell us what you need to build or protect.",
   },
   ar: {
@@ -50,7 +50,8 @@ export const content = {
       ["Logiciel", "Applications web et outils internes faciles à maintenir."],
       ["Intelligence artificielle", "Assistants et automatisation appliqués à des tâches réelles."],
     ],
-    rd: "Nous testons de nouvelles approches en sécurité et en IA avant de les proposer à nos clients.",
+    rd: "Nous testons de nouvelles approches en sécurité et en IA avant d’en faire des services.",
     contact: "Dites-nous ce que vous voulez construire ou protéger.",
   },
 };
+export const whatsapp = "213000000000";
