@@ -11,3 +11,8 @@ body { background: var(--color-paper); color: var(--color-navy); }
 section { scroll-margin-top: 1rem; }
 :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.hero {
+  background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

@@ -8,7 +8,7 @@ export const content = {
   en: {
     nav: { about: "About", services: "Services", rd: "R&D", contact: "Contact" },
     title: "Securing. Engineering. Innovating.",
-    intro: "A technology company focused on cybersecurity, infrastructure, cloud, software and artificial intelligence.",
+    intro: "A technology group focused on cybersecurity, infrastructure, cloud, software and artificial intelligence.",
     cta: "Discuss your project",
     about: "We treat security as part of engineering from the first design decision, and build systems that can grow with the organisations that use them.",
     services: [
@@ -24,7 +24,7 @@ export const content = {
   ar: {
     nav: { about: "من نحن", services: "خدماتنا", rd: "البحث والتطوير", contact: "اتصل بنا" },
     title: "نؤمّن. نهندس. نبتكر.",
-    intro: "شركة تقنية متخصصة في الأمن السيبراني، البنية التحتية، الحوسبة السحابية، البرمجيات والذكاء الاصطناعي.",
+    intro: "مجموعة تقنية تركز على الأمن السيبراني، البنية التحتية، الحوسبة السحابية، البرمجيات والذكاء الاصطناعي.",
     cta: "ناقش مشروعك معنا",
     about: "نعتبر الأمن جزءًا من الهندسة منذ أول قرار في التصميم، ونبني أنظمة قابلة للنمو مع المؤسسات التي تستخدمها.",
     services: [
@@ -40,7 +40,7 @@ export const content = {
   fr: {
     nav: { about: "À propos", services: "Services", rd: "R&D", contact: "Contact" },
     title: "Sécuriser. Concevoir. Innover.",
-    intro: "Une entreprise technologique spécialisée en cybersécurité, infrastructure, cloud, logiciel et intelligence artificielle.",
+    intro: "Un groupe technologique axé sur la cybersécurité, infrastructure, cloud, logiciel et intelligence artificielle.",
     cta: "Parlons de votre projet",
     about: "La sécurité fait partie de l’ingénierie dès la première décision de conception. Nous bâtissons des systèmes capables d’évoluer avec leurs utilisateurs.",
     services: [
