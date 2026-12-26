@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import QuoteForm from "@/components/QuoteForm";
 import { content, email, languages, names, whatsapp, type Lang } from "@/lib/content";
@@ -15,20 +16,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-navy text-white">
-        <div className={`${wrap} flex items-center justify-between gap-3 py-3`}>
-          <a href="#" dir="ltr" className="flex items-center gap-2 font-semibold"><img src="/logo.svg" alt="" className="h-8 w-8" />HMOCH GROUP</a>
-          <nav className="hidden gap-6 md:flex">{links}</nav>
-          <details className="relative">
-            <summary className="cursor-pointer list-none text-2xl" aria-label="Menu">☰</summary>
-            <div className="absolute end-0 top-10 flex w-52 flex-col gap-3 rounded-lg border border-white/15 bg-navy p-4">
-              {links}
-              <hr className="border-white/15" />
-              {languages.map((l) => <Link key={l} href={`/${l}`} lang={l} className={l === lang ? "text-signal" : ""}>{names[l]}</Link>)}
-            </div>
-          </details>
-        </div>
-      </header>
 
       <div className="hero bg-navy text-white">
         <div className={`${wrap} grid items-center gap-10 py-16 md:grid-cols-2`}>
@@ -57,7 +44,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <section id="about" className={`${wrap} py-16`}>
         <h2 className={h2}>{t.nav.about}</h2>
-        <p className="max-w-2xl text-xl">{t.about}</p>
+        <div className="grid items-center gap-8 md:grid-cols-2"><p className="text-xl">{t.about}</p><img src="/art/network.svg" alt="" className="w-full rounded-xl" /></div>
       </section>
 
       <section id="services" className={`${wrap} pb-16`}>
@@ -65,6 +52,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {divisions.map((d) => (
             <Link key={d.id} href={`/${lang}/services/${d.id}`} className={`rounded-xl border p-5 hover:border-teal ${d.status === "now" ? "border-teal bg-navy text-white sm:col-span-2" : "border-navy/15 bg-white"}`}>
+              <Icon id={d.id} />
               <h3 dir="ltr" className="text-lg font-semibold rtl:text-right">{d.name}</h3>
               <p className="mt-2">{d.text[lang]}</p>
               <p className="mt-4 text-sm font-semibold">● {statusNames[lang][d.status]}</p>
@@ -88,7 +76,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {(["restaurant", "clinic"] as const).map((k) => (
             <Link key={k} href={`/${lang}/demo/${k}`} className="overflow-hidden rounded-xl border border-navy/15 bg-white">
               <div className="flex gap-1.5 bg-navy/10 p-3">{[1, 2, 3].map((n) => <i key={n} className="h-2.5 w-2.5 rounded-full bg-navy/30" />)}</div>
-              <div className={`${k === "restaurant" ? "bg-[#7c2d12]" : "bg-[#075985]"} p-10 text-center text-2xl font-semibold text-white`}>{x.demos[k][0]}</div>
+              <div className={`${k === "restaurant" ? "bg-[#7c2d12]" : "bg-[#075985]"} p-10 text-center text-2xl font-semibold text-white`}>{x.demos[k][0]}<img src={`/art/${k}.svg`} alt="" className="mx-auto mt-4 h-28" /></div>
               <p className="p-4 text-sm">{x.sample}</p>
             </Link>
           ))}
@@ -113,11 +101,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <footer className={`${wrap} flex flex-wrap gap-5 py-8 text-sm`}>
-        <span dir="ltr">© {new Date().getFullYear()} HMOCH GROUP</span>
-        <Link href={`/${lang}/work`} className="underline">{x.work}</Link>
-        <Link href={`/${lang}/privacy`} className="underline">{x.privacy}</Link>
-      </footer>
     </>
   );
 }

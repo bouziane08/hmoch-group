@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { content, email, languages, names, whatsapp, type Lang } from "@/lib/content";
@@ -27,15 +28,8 @@ export default async function Division({ params }: Props) {
     <>
       <div className="hero bg-navy text-white">
         <div className="mx-auto max-w-3xl px-5 py-5">
-          <header className="flex flex-wrap justify-between gap-3">
-            <Link href={`/${lang}`} dir="ltr" className="text-xl font-semibold">HMOCH GROUP</Link>
-            <div className="flex gap-3 text-sm">
-              {languages.map((x) => (
-                <Link key={x} href={`/${x}/services/${d.id}`} className={x === lang ? "text-signal underline" : ""}>{names[x]}</Link>
-              ))}
-            </div>
-          </header>
-          <h1 dir="ltr" className="mt-14 text-3xl font-semibold rtl:text-right">{d.name}</h1>
+          <div className="mt-8"><Icon id={d.id} /></div>
+          <h1 dir="ltr" className="mt-4 text-3xl font-semibold rtl:text-right">{d.name}</h1>
           <p className="mt-3 inline-block rounded border border-signal px-3 py-1 text-signal">{statusNames[lang][d.status]}</p>
           <p className="my-6 text-lg">{d.text[lang]}</p>
         </div>

@@ -12,7 +12,6 @@ export default async function Work({ params }: { params: Promise<{ lang: string 
   ];
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
-      <Link href={`/${lang}`} className="text-teal underline">HMOCH GROUP</Link>
       <h1 className="my-6 text-3xl font-semibold">{t.work}</h1>
       {items.map(([href, name, note]) => (
         <Link key={href} href={href} className="block border-t border-navy/20 py-5">

@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { content, languages, type Lang } from "@/lib/content";
 import "../globals.css";
+import Frame from "@/components/Frame";
 
 const latin = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-latin" });
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-arabic" });
@@ -21,7 +22,7 @@ export default async function Layout({ children, params }: Props & { children: R
   if (!languages.includes(lang as Lang)) notFound();
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`${latin.variable} ${arabic.variable}`}>
-      <body className="font-sans leading-relaxed">{children}</body>
+      <body className="font-sans leading-relaxed"><Frame lang={lang as Lang}>{children}</Frame></body>
     </html>
   );
 }
